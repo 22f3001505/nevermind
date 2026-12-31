@@ -1,8 +1,14 @@
 # Never Mind · Career explorer
 
-[Explore the quiz](https://nevermind-career.vercel.app/) · [Build and quiz checks](https://github.com/22f3001505/nevermind/actions/workflows/verify.yml) · [Standalone Django API](https://github.com/22f3001505/nevermind-api)
+[Run locally](#run-locally) · [Build and quiz checks](https://github.com/22f3001505/nevermind/actions/workflows/verify.yml) · [Standalone Django API](https://github.com/22f3001505/nevermind-api)
 
 Never Mind turns a 20-question quiz into a skills profile, three suggested IT roles and a learning plan for the top match. The React client shows how ten skills compare on a [radar chart](Frontend/src/components/charts/SkillRadar.jsx). You can explore the rankings for all 15 roles.
+
+## Quiz result
+
+![A local quiz ranks Full Stack Developer, Mobile App Developer and Data Analyst beside the ten-skill radar chart](skill-profile.png)
+
+This example uses the repeating answer sequence A, B, C, D across 20 questions. The [integration test](Prediction/prediction/quiz_integration.py) submits the same choices. The hosted API is offline, so use the [local setup](#run-locally) for the interactive quiz.
 
 ## Follow an answer
 
@@ -43,7 +49,7 @@ npm ci --ignore-scripts
 VITE_API_URL=http://127.0.0.1:8000/api npm run dev -- --port 5173 --strictPort
 ```
 
-Open [the local app](http://localhost:5173) and try a quiz. The [API client](Frontend/src/services/api.js) uses the local default only on port 5173. Set `VITE_API_URL` to override it, including the `/api` suffix.
+Open [the local app](http://localhost:5173), create a local account and try a quiz. The [API client](Frontend/src/services/api.js) uses the local default only on port 5173. Set `VITE_API_URL` to override it, including the `/api` suffix.
 
 ### Web and Android builds
 
