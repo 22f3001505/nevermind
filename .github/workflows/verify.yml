@@ -1,0 +1,40 @@
+name: Web build and quiz checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '22'
+      - name: Build the React client
+        working-directory: Frontend
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+      - name: Check the Django app and quiz rules
+        working-directory: Prediction
+        run: |
+          python -m pip install -r requirements.txt
+          python manage.py test prediction.tests --verbosity 2
+      - name: Train on bundled data and verify a complete quiz
+        working-directory: Prediction
+        run: |
+          python ml_models/train_model.py
+          python manage.py test prediction.quiz_integration --verbosity 2
